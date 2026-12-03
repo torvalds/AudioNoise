@@ -109,7 +109,8 @@ int main(int argc, char **argv)
 		// Is it the name of an effect and we don't have one yet?
 		if (!eff) {
 			for (int i = 0; i < ARRAY_SIZE(effects); i++) {
-				if (!strcasecmp(arg, effects[i]->name))
+				if (!strcasecmp(arg, effects[i]->name) ||
+				    !strcasecmp(arg, effects[i]->short_name))
 					eff = effects[i];
 			}
 			if (eff)
